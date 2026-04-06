@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TKA Bahasa Indonesia SMP 2026 — Latihan Interaktif</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #070b12;
+    --surface:   #0d1420;
+    --card:      #111927;
+    --card2:     #141e2b;
+    --border:    #1c2d42;
+    --text:      #dde6f0;
+    --muted:     #5a7290;
+    --dim:       #3a5270;
+
+    --info:      #22d3ee;   /* teks informasi */
+    --fiksi:     #fb923c;   /* teks fiksi */
+    --eval:      #a78bfa;   /* evaluasi */
+    --success:   #4ade80;
+    --danger:    #f87171;
+    --warn:      #fbbf24;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* grain texture */
+  body::after {
+    content:'';
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    height:54px; padding:0 20px;
+    background: rgba(7,11,18,0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-brand {
+    font-family:'Syne',sans-serif; font-weight:800; font-size:15px;
+    color:var(--text); text-decoration:none; letter-spacing:-0.3px;
+  }
+  .nav-links { display:flex; gap:2px; overflow-x:auto; }
+  .nav-link {
+    padding:5px 11px; border-radius:7px;
+    font-size:12px; font-weight:600; color:var(--muted);
+    text-decoration:none; white-space:nowrap; transition:all .18s;
+  }
+  .nav-link:hover { color:var(--text); background:rgba(255,255,255,0.05); }
+
+  /* HERO */
+  .hero {
+    min-height:100vh; padding:120px 20px 80px;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center; position:relative; overflow:hidden;
+  }
+  .hero-glow {
+    position:absolute; top:-80px; left:50%;
+    transform:translateX(-50%);
+    width:600px; height:400px;
+    background: radial-gradient(ellipse, rgba(34,211,238,.1) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-glow2 {
+    position:absolute; bottom:-40px; right:10%;
+    width:300px; height:300px;
+    background: radial-gradient(ellipse, rgba(251,146,60,.07) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(34,211,238,.08);
+    border:1px solid rgba(34,211,238,.25);
+    color:var(--info); padding:5px 16px; border-radius:99px;
+    font-size:11px; font-weight:700; letter-spacing:1.2px;
+    text-transform:uppercase; margin-bottom:28px;
+    animation: up .55s ease both;
+  }
+  h1 {
+    font-family:'Syne',sans-serif;
+    font-size:clamp(34px,8vw,68px);
+    font-weight:800; line-height:1.06;
+    letter-spacing:-1.5px; margin-bottom:18px;
+    animation: up .6s .08s ease both;
+  }
+  h1 span {
+    background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 55%, #fb923c 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .hero-desc {
+    color:var(--muted); font-size:15px; max-width:500px;
+    margin:0 auto 40px; animation: up .65s .15s ease both;
+  }
+  .type-pills {
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px;
+    margin-bottom:50px; animation: up .65s .22s ease both;
+  }
+  .tpill {
+    padding:8px 20px; border-radius:99px;
+    font-size:13px; font-weight:600;
+    text-decoration:none; border:1px solid;
+    transition:transform .18s, box-shadow .18s;
+  }
+  .tpill:hover { transform:translateY(-2px); }
+  .tpill-i { color:var(--info); border-color:rgba(34,211,238,.4); background:rgba(34,211,238,.08); }
+  .tpill-f { color:var(--fiksi); border-color:rgba(251,146,60,.4); background:rgba(251,146,60,.08); }
+  .tpill-e { color:var(--eval); border-color:rgba(167,139,250,.4); background:rgba(167,139,250,.08); }
+  .scroll-cue { color:var(--dim); font-size:11px; letter-spacing:1px; animation:bob 2s 1s infinite; }
+
+  /* SECTION */
+  .section { max-width:860px; margin:0 auto; padding:60px 20px; }
+
+  .sec-head {
+    display:flex; align-items:flex-start; gap:16px; margin-bottom:28px;
+  }
+  .sec-ico {
+    width:46px; height:46px; border-radius:13px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; font-weight:900; font-family:'Syne',sans-serif;
+  }
+  .sec-title {
+    font-family:'Syne',sans-serif; font-size:26px;
+    font-weight:800; letter-spacing:-.4px;
+  }
+  .sec-sub { color:var(--muted); font-size:13px; margin-top:2px; }
+  .sec-line { height:2px; border-radius:99px; margin-bottom:36px; opacity:.35; }
+
+  /* CARDS GRID */
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-bottom:36px; }
+
+  .info-card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:14px; padding:18px;
+    position:relative; overflow:hidden;
+    transition:transform .2s, border-color .2s;
+  }
+  .info-card:hover { transform:translateY(-2px); }
+  .info-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  }
+  .info-card .label {
+    font-size:10px; font-weight:700; letter-spacing:1.5px;
+    text-transform:uppercase; margin-bottom:7px;
+  }
+  .info-card .name { font-size:14px; font-weight:600; color:var(--text); margin-bottom:10px; }
+  .info-card .body {
+    background:rgba(0,0,0,.3); border-radius:8px;
+    padding:10px 13px; font-size:12.5px; line-height:1.85;
+    color:rgba(221,230,240,.6); font-family:'DM Sans',sans-serif;
+  }
+
+  .sec-info .sec-ico { background:rgba(34,211,238,.12); color:var(--info); }
+  .sec-info .sec-title { color:var(--info); }
+  .sec-info .sec-line { background:var(--info); }
+  .sec-info .info-card::before { background:var(--info); }
+  .sec-info .label { color:var(--info); }
+
+  .sec-fiksi .sec-ico { background:rgba(251,146,60,.12); color:var(--fiksi); }
+  .sec-fiksi .sec-title { color:var(--fiksi); }
+  .sec-fiksi .sec-line { background:var(--fiksi); }
+  .sec-fiksi .info-card::before { background:var(--fiksi); }
+  .sec-fiksi .label { color:var(--fiksi); }
+
+  /* KOMPETENSI TABLE */
+  .komp-table { width:100%; border-collapse:collapse; margin-bottom:36px; font-size:13px; }
+  .komp-table th {
+    padding:10px 14px; text-align:left;
+    background:rgba(255,255,255,.04); color:var(--muted);
+    font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    border-bottom:1px solid var(--border);
+  }
+  .komp-table td {
+    padding:10px 14px; border-bottom:1px solid rgba(28,45,66,.6);
+    color:var(--text); vertical-align:top; line-height:1.6;
+  }
+  .komp-table tr:last-child td { border-bottom:none; }
+  .k-badge {
+    display:inline-block; padding:2px 9px; border-radius:6px;
+    font-size:10px; font-weight:700; letter-spacing:.8px;
+    text-transform:uppercase; white-space:nowrap;
+  }
+
+  /* EXAMPLE */
+  .ex-wrap {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:14px; padding:20px; margin-bottom:14px;
+  }
+  .ex-tag {
+    display:inline-block; padding:2px 10px; border-radius:6px;
+    font-size:10px; font-weight:700; letter-spacing:1px;
+    text-transform:uppercase; margin-bottom:12px;
+  }
+  .ex-teks {
+    background:rgba(0,0,0,.25); border-radius:10px;
+    padding:14px 16px; font-size:13px; line-height:1.8;
+    color:rgba(221,230,240,.8); margin-bottom:14px;
+    border-left:3px solid; font-style:italic;
+  }
+  .ex-q { font-size:14px; font-weight:500; color:var(--text); margin-bottom:12px; }
+  .ex-steps {
+    background:rgba(0,0,0,.3); border-radius:8px;
+    padding:10px 13px; font-size:12.5px; line-height:1.85;
+    color:#94a3b8; white-space:pre-wrap; border-left:3px solid;
+    margin-bottom:10px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .ex-ans { font-size:13px; font-weight:600; }
+
+  /* DIVIDER */
+  .divider {
+    border:none; height:1px; margin:0;
+    background:linear-gradient(90deg,transparent,var(--border),transparent);
+  }
+
+  /* ===== LATIHAN SOAL ===== */
+  .lat-head {
+    font-family:'Syne',sans-serif; font-size:20px;
+    font-weight:800; margin:40px 0 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+
+  /* WACANA BLOCK */
+  .wacana-block {
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:14px; padding:20px;
+    margin-bottom:20px;
+  }
+  .wacana-label {
+    font-size:10px; font-weight:700; letter-spacing:1.5px;
+    text-transform:uppercase; margin-bottom:10px;
+  }
+  .wacana-judul {
+    font-family:'Syne',sans-serif; font-size:14px; font-weight:700;
+    margin-bottom:10px; color:var(--text);
+  }
+  .wacana-teks {
+    font-size:13.5px; line-height:1.85;
+    color:rgba(221,230,240,.82);
+  }
+
+  /* SOAL CARD */
+  .soal-card {
+    background:var(--card); border:1.5px solid var(--border);
+    border-radius:14px; padding:18px; margin-bottom:14px;
+    transition:border-color .25s;
+  }
+  .soal-card.correct { border-color:var(--success); }
+  .soal-card.wrong   { border-color:var(--danger); }
+  .soal-card.gave-up { border-color:var(--warn); }
+
+  .soal-meta {
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:11px; flex-wrap:wrap;
+  }
+  .soal-num {
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px; font-weight:700; color:var(--dim);
+  }
+  .soal-ttag {
+    font-size:10px; font-weight:700; letter-spacing:.9px;
+    text-transform:uppercase; padding:2px 9px; border-radius:6px;
+  }
+  .soal-stat { margin-left:auto; font-size:16px; }
+
+  .soal-q { font-size:14px; color:var(--text); margin-bottom:14px; line-height:1.7; }
+
+  .opts { display:flex; flex-direction:column; gap:8px; margin-bottom:13px; }
+  .opt {
+    background:rgba(255,255,255,.025);
+    border:1.5px solid var(--border); border-radius:9px;
+    padding:10px 14px; color:var(--muted);
+    font-size:13px; text-align:left;
+    cursor:pointer; transition:all .18s;
+    font-family:'DM Sans',sans-serif; width:100%;
+  }
+  .opt:hover:not(:disabled) {
+    border-color:rgba(255,255,255,.25);
+    color:var(--text); background:rgba(255,255,255,.05);
+  }
+  .opt.sel    { border-color:var(--info); background:rgba(34,211,238,.09); color:var(--info); }
+  .opt.ok     { border-color:var(--success) !important; background:rgba(74,222,128,.09) !important; color:var(--success) !important; }
+  .opt.bad    { border-color:var(--danger) !important;  background:rgba(248,113,113,.09) !important; color:var(--danger) !important; }
+
+  .act-row { display:flex; gap:9px; flex-wrap:wrap; }
+
+  .btn-cek {
+    background:var(--info); color:#070b12;
+    border:none; border-radius:9px; padding:8px 22px;
+    font-size:13px; font-weight:700; cursor:pointer;
+    transition:all .18s; font-family:'DM Sans',sans-serif;
+  }
+  .btn-cek:hover { transform:translateY(-1px); box-shadow:0 6px 18px rgba(34,211,238,.28); }
+  .btn-cek:disabled { opacity:.3; cursor:not-allowed; transform:none; box-shadow:none; }
+
+  .btn-nyerah {
+    background:transparent; border:1.5px solid var(--warn);
+    color:var(--warn); border-radius:9px; padding:8px 20px;
+    font-size:13px; font-weight:600; cursor:pointer;
+    transition:all .18s; font-family:'DM Sans',sans-serif;
+  }
+  .btn-nyerah:hover { background:rgba(251,191,36,.09); }
+  .btn-nyerah:disabled { opacity:.3; cursor:not-allowed; }
+
+  /* PEMBAHASAN */
+  .pb {
+    margin-top:13px; border-radius:10px; padding:14px 16px;
+    display:none;
+  }
+  .pb.show { display:block; animation:up .3s ease; }
+  .pb-head {
+    font-size:10px; font-weight:700; letter-spacing:1.2px;
+    text-transform:uppercase; margin-bottom:8px;
+  }
+  .pb-steps {
+    background:rgba(0,0,0,.3); border-radius:8px;
+    padding:10px 13px; font-size:12.5px; line-height:1.9;
+    color:#94a3b8; white-space:pre-wrap; margin-bottom:9px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .pb-ans { font-size:13px; font-weight:600; }
+
+  /* SKOR SEKSI */
+  .skor-box {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:14px; padding:22px; text-align:center;
+    margin-top:28px; display:none;
+  }
+  .skor-big {
+    font-family:'Syne',sans-serif;
+    font-size:50px; font-weight:800; line-height:1;
+  }
+  .skor-bar-bg {
+    background:rgba(0,0,0,.4); border-radius:99px;
+    height:9px; margin:14px auto 7px; max-width:320px;
+  }
+  .skor-bar { height:100%; border-radius:99px; transition:width 1s cubic-bezier(.4,0,.2,1); }
+  .skor-msg { color:var(--muted); font-size:13px; }
+
+  /* TOTAL */
+  .total-box {
+    background:linear-gradient(135deg,var(--surface),var(--card2));
+    border:1px solid var(--border); border-radius:18px;
+    padding:32px; text-align:center; margin:0 0 60px;
+    display:none;
+  }
+  .total-big {
+    font-family:'Syne',sans-serif; font-size:60px; font-weight:800;
+    background:linear-gradient(135deg,#22d3ee,#a78bfa,#fb923c);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text; line-height:1;
+  }
+  .reset-btn {
+    margin-top:18px;
+    background:linear-gradient(135deg,#6366f1,#a78bfa);
+    color:#fff; border:none; border-radius:10px;
+    padding:11px 30px; font-size:14px; font-weight:700;
+    cursor:pointer; font-family:'DM Sans',sans-serif;
+    transition:transform .18s;
+  }
+  .reset-btn:hover { transform:translateY(-2px); }
+
+  /* COLOR THEMING PER SECTION */
+  .sec-info  .soal-ttag { background:rgba(34,211,238,.13); color:var(--info); }
+  .sec-info  .btn-cek   { background:var(--info); }
+  .sec-info  .pb        { background:rgba(34,211,238,.06); border-left:3px solid var(--info); }
+  .sec-info  .pb-head   { color:var(--info); }
+  .sec-info  .pb-ans    { color:var(--info); }
+  .sec-info  .skor-big  { color:var(--info); }
+  .sec-info  .skor-bar  { background:var(--info); }
+
+  .sec-fiksi .soal-ttag { background:rgba(251,146,60,.13); color:var(--fiksi); }
+  .sec-fiksi .btn-cek   { background:var(--fiksi); color:#070b12; }
+  .sec-fiksi .pb        { background:rgba(251,146,60,.06); border-left:3px solid var(--fiksi); }
+  .sec-fiksi .pb-head   { color:var(--fiksi); }
+  .sec-fiksi .pb-ans    { color:var(--fiksi); }
+  .sec-fiksi .skor-big  { color:var(--fiksi); }
+  .sec-fiksi .skor-bar  { background:var(--fiksi); }
+  .sec-fiksi .opt.sel   { border-color:var(--fiksi); background:rgba(251,146,60,.09); color:var(--fiksi); }
+
+  /* ANIMATIONS */
+  @keyframes up {
+    from { opacity:0; transform:translateY(18px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes bob {
+    0%,100% { transform:translateY(0); }
+    50%      { transform:translateY(-5px); }
+  }
+
+  @media(max-width:600px) {
+    .nav-links { display:none; }
+    .cards { grid-template-columns:1fr; }
+    h1 { letter-spacing:-.8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-brand">BI — TKA SMP 2026</a>
+  <div class="nav-links">
+    <a href="#materi" class="nav-link">Materi</a>
+    <a href="#kompetensi" class="nav-link">Kompetensi</a>
+    <a href="#teks-info" class="nav-link">Teks Informasi</a>
+    <a href="#teks-fiksi" class="nav-link">Teks Fiksi</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="badge">TKA Bahasa Indonesia &nbsp;·&nbsp; SMP / MTs 2026</div>
+  <h1>Kuasai Bacaan,<br><span>Raih Nilai Terbaik.</span></h1>
+  <p class="hero-desc">
+    Panduan lengkap materi, strategi membaca, dan 20 soal latihan interaktif. Tekan <strong style="color:var(--warn)">Nyerah</strong> kapan saja — langsung muncul penjelasannya.
+  </p>
+  <div class="type-pills">
+    <a href="#teks-info"  class="tpill tpill-i">Teks Informasi</a>
+    <a href="#teks-fiksi" class="tpill tpill-f">Teks Fiksi</a>
+    <a href="#kompetensi" class="tpill tpill-e">3 Kompetensi Utama</a>
+  </div>
+  <div class="scroll-cue">gulir ke bawah untuk mulai</div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════ MATERI ═══════════════════ -->
+<section class="section" id="materi">
+  <div class="sec-head">
+    <div class="sec-ico" style="background:rgba(167,139,250,.12);color:var(--eval);font-size:14px;">ISI</div>
+    <div>
+      <div class="sec-title" style="color:var(--eval);">Apa yang Diuji di TKA Bahasa Indonesia?</div>
+      <div class="sec-sub">Berdasarkan kisi-kisi resmi Pusmendik Kemendikdasmen 2026</div>
+    </div>
+  </div>
+  <div class="sec-line" style="background:var(--eval)"></div>
+
+  <p style="color:var(--muted);font-size:14px;margin-bottom:24px;max-width:680px;line-height:1.8;">
+    TKA Bahasa Indonesia SMP <strong style="color:var(--text)">bukan sekadar soal menghafal</strong> — yang diuji adalah kemampuan membaca dan memahami teks secara menyeluruh. Soal disajikan berdasarkan dua jenis teks: <span style="color:var(--info);font-weight:600">Teks Informasi</span> dan <span style="color:var(--fiksi);font-weight:600">Teks Fiksi</span>, masing-masing dengan ciri khas tersendiri.
+  </p>
+
+  <!-- dua kolom teks -->
+  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <div class="info-card" style="border-top:3px solid var(--info)">
+      <div class="label" style="color:var(--info)">Teks Informasi</div>
+      <div class="name">Fakta, Konsep, Prosedur</div>
+      <div class="body">
+        Berisi fakta, konsep, atau prosedur dari berbagai bidang — kesehatan, lingkungan, teknologi, sosial. Bisa berupa <em>teks tunggal</em> (satu teks) maupun <em>teks jamak</em> (dua teks yang saling berkaitan).<br><br>
+        Contoh: artikel berita, teks eksposisi, laporan ilmiah populer.
+      </div>
+    </div>
+    <div class="info-card" style="border-top:3px solid var(--fiksi)">
+      <div class="label" style="color:var(--fiksi)">Teks Fiksi</div>
+      <div class="name">Cerita, Puisi, Biografi Rekaan</div>
+      <div class="body">
+        Cerita rekaan yang bersifat faktual (sejarah/biografi) atau realisme. Tokoh berkarakter bulat, konflik tunggal/jamak, alur campuran, sudut pandang orang ketiga.<br><br>
+        Contoh: cerpen, kutipan novel, puisi naratif.
+      </div>
+    </div>
+  </div>
+
+  <!-- karakteristik teks -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:36px;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--eval);margin-bottom:12px;">Karakteristik Teks TKA SMP</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-size:13px;">
+      <div>
+        <div style="color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Kosakata</div>
+        <div style="color:var(--text);line-height:1.7">Kata umum, berimbuhan/konfiks, kata abstrak, istilah teknis, makna denotatif &amp; konotatif</div>
+      </div>
+      <div>
+        <div style="color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Kalimat</div>
+        <div style="color:var(--text);line-height:1.7">5–9 kata per kalimat, kalimat tunggal berbagai pola, kalimat majemuk setara</div>
+      </div>
+      <div>
+        <div style="color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Wacana</div>
+        <div style="color:var(--text);line-height:1.7">Panjang teks 200–250 kata, konjungsi antarparagraf, kohesi substitusi/pengacuan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════ KOMPETENSI ═══════════════════ -->
+<section class="section" id="kompetensi">
+  <div class="sec-head">
+    <div class="sec-ico" style="background:rgba(167,139,250,.12);color:var(--eval);font-size:13px;">K</div>
+    <div>
+      <div class="sec-title" style="color:var(--eval);">3 Kompetensi yang Diukur</div>
+      <div class="sec-sub">Ini kunci untuk paham pola soal TKA Bahasa Indonesia</div>
+    </div>
+  </div>
+  <div class="sec-line" style="background:var(--eval)"></div>
+
+  <table class="komp-table">
+    <thead>
+      <tr>
+        <th style="width:22%">Kompetensi</th>
+        <th style="width:38%">Artinya</th>
+        <th>Contoh Soal yang Muncul</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="k-badge" style="background:rgba(34,211,238,.12);color:var(--info)">Tekstual</span></td>
+        <td style="color:var(--muted)">Memahami informasi yang <strong style="color:var(--text)">tersurat</strong> — tertulis langsung di teks. Tidak perlu menafsirkan.</td>
+        <td style="color:var(--muted)">
+          "Berdasarkan teks, apa yang dilakukan tokoh X?" <br>
+          "Informasi apa yang terdapat di paragraf 2?" <br>
+          "Apa arti istilah '…' dalam teks?"
+        </td>
+      </tr>
+      <tr>
+        <td><span class="k-badge" style="background:rgba(167,139,250,.12);color:var(--eval)">Inferensial</span></td>
+        <td style="color:var(--muted)">Menyimpulkan informasi yang <strong style="color:var(--text)">tersirat</strong> — tidak ditulis langsung, harus disimpulkan dari konteks.</td>
+        <td style="color:var(--muted)">
+          "Apa ide pokok paragraf tersebut?" <br>
+          "Apa yang dapat disimpulkan dari teks?" <br>
+          "Mengapa penulis menyebutkan …?"
+        </td>
+      </tr>
+      <tr>
+        <td><span class="k-badge" style="background:rgba(251,146,60,.12);color:var(--fiksi)">Evaluasi</span></td>
+        <td style="color:var(--muted)">Menilai, mengapresiasi, dan menanggapi isi atau bahasa teks. Termasuk makna kias, respons emosional, dan relevansi dengan kehidupan.</td>
+        <td style="color:var(--muted)">
+          "Ungkapan '…' bermakna …?" <br>
+          "Pendapat mana yang paling tepat menggambarkan suasana?" <br>
+          "Nilai moral apa yang terkandung dalam cerita?"
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- tipe soal -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:0;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--eval);margin-bottom:14px;">Tipe Soal di TKA (Penting!)</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;font-size:13px;">
+      <div style="background:rgba(0,0,0,.25);border-radius:10px;padding:14px">
+        <div style="font-weight:700;color:var(--text);margin-bottom:6px">Pilihan Ganda Biasa</div>
+        <div style="color:var(--muted);line-height:1.7">Pilih satu jawaban paling tepat dari A, B, C, D. Paling umum.</div>
+      </div>
+      <div style="background:rgba(0,0,0,.25);border-radius:10px;padding:14px">
+        <div style="font-weight:700;color:var(--text);margin-bottom:6px">Pilihan Ganda Kompleks</div>
+        <div style="color:var(--muted);line-height:1.7">Jawaban benar bisa <em>lebih dari satu</em>. Harus pilih semua yang benar.</div>
+      </div>
+      <div style="background:rgba(0,0,0,.25);border-radius:10px;padding:14px">
+        <div style="font-weight:700;color:var(--text);margin-bottom:6px">Benar / Salah Kategori</div>
+        <div style="color:var(--muted);line-height:1.7">Diberikan beberapa pernyataan — tentukan mana yang Benar dan mana yang Salah.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════ TEKS INFORMASI ═══════════════════ -->
+<section class="section sec-info" id="teks-info">
+  <div class="sec-head">
+    <div class="sec-ico">TI</div>
+    <div>
+      <div class="sec-title">Teks Informasi</div>
+      <div class="sec-sub">Latihan membaca teks fakta dan menganalisis informasinya</div>
+    </div>
+  </div>
+  <div class="sec-line"></div>
+
+  <!-- CONTOH SOAL INFO -->
+  <div style="color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:12px;">Contoh Soal Teks Informasi</div>
+  <div class="ex-wrap">
+    <span class="ex-tag" style="background:rgba(34,211,238,.12);color:var(--info)">Teks Informasi — Ide Pokok</span>
+    <div class="ex-teks" style="border-color:var(--info)">
+      "Di beberapa kota besar, penggunaan sepeda sebagai alat transportasi mulai meningkat. Selain lebih hemat, sepeda dianggap lebih ramah lingkungan karena tidak menghasilkan asap kendaraan bermotor."
+    </div>
+    <div class="ex-q">Ide pokok paragraf tersebut adalah …</div>
+    <div class="ex-steps" style="border-color:var(--info)">Cara mencari ide pokok:
+1. Cari kalimat yang "merangkum" isi paragraf
+2. Biasanya di kalimat pertama atau terakhir
+3. Kalimat pertama: "penggunaan sepeda meningkat"
+   → kalimat lain hanya menjelaskan alasannya</div>
+    <div class="ex-ans" style="color:var(--info)">Jawaban: Penggunaan sepeda di kota besar mulai meningkat.</div>
+  </div>
+
+  <div class="ex-wrap">
+    <span class="ex-tag" style="background:rgba(34,211,238,.12);color:var(--info)">Teks Informasi — Makna Istilah</span>
+    <div class="ex-teks" style="border-color:var(--info)">
+      "Sepeda dianggap sebagai bentuk <em>transportasi hijau</em> yang ramah lingkungan."
+    </div>
+    <div class="ex-q">Istilah "transportasi hijau" dalam teks tersebut paling tepat merujuk pada …</div>
+    <div class="ex-steps" style="border-color:var(--info)">Cara mencari makna istilah:
+1. Baca kalimat di sekitar istilah tersebut
+2. Cari petunjuk/penjelasan di kalimat itu
+3. Konteks: "...karena tidak menghasilkan asap..."
+   → "hijau" = ramah lingkungan, bukan warna</div>
+    <div class="ex-ans" style="color:var(--info)">Jawaban: Transportasi yang ramah lingkungan (tidak menghasilkan polusi)</div>
+  </div>
+
+  <!-- LATIHAN INFO -->
+  <div class="lat-head" style="color:var(--info)">— Latihan Teks Informasi (10 Soal)</div>
+
+  <!-- WACANA 1: Lingkungan -->
+  <div class="wacana-block">
+    <div class="wacana-label" style="color:var(--info)">Bacaan untuk Soal 1 – 5</div>
+    <div class="wacana-judul">Gerakan Sampah Nol: Solusi atau Tantangan?</div>
+    <div class="wacana-teks">
+      Gerakan "Sampah Nol" atau <em>zero waste</em> kini semakin populer di kalangan masyarakat perkotaan Indonesia. Program ini mengajak warga untuk mengurangi produksi sampah melalui tiga prinsip utama: mengurangi, menggunakan kembali, dan mendaur ulang. Sejumlah kota besar seperti Bandung dan Surabaya telah memulai program pemilahan sampah dari rumah tangga sebagai langkah awal.<br><br>
+      Meskipun banyak yang mendukung gerakan ini, tantangan di lapangan tidak bisa diabaikan. Kebiasaan membuang sampah sembarangan masih mengakar di sebagian masyarakat. Selain itu, infrastruktur pengelolaan sampah di daerah terpencil masih sangat terbatas. Para ahli lingkungan menilai bahwa perubahan perilaku masyarakat membutuhkan waktu dan kesabaran, tidak cukup hanya dengan regulasi semata.<br><br>
+      Pemerintah merespons kondisi ini dengan mengeluarkan kebijakan pembatasan penggunaan plastik sekali pakai di tempat-tempat umum. Kebijakan tersebut disambut positif oleh komunitas pegiat lingkungan, meskipun pengusaha kecil mengeluhkan tambahan biaya yang harus mereka keluarkan untuk beralih ke kemasan alternatif. Di tengah pro dan kontra tersebut, para pakar menekankan bahwa keberhasilan gerakan ini bergantung pada sinergi antara pemerintah, masyarakat, dan pelaku usaha.
+    </div>
+  </div>
+
+  <!-- Soal 1 -->
+  <div class="soal-card sec-info" id="card-i1">
+    <div class="soal-meta">
+      <span class="soal-num">SOAL 01</span>
+      <span class="soal-ttag">Ide Pokok</span>
+      <span class="soal-stat" id="st-i1"></span>
+    </div>
+    <div class="soal-q">Ide pokok paragraf pertama teks tersebut adalah …</div>
+    <div class="opts" id="opts-i1">
+      <button class="opt" onclick="pilih('i1',0)">A. Kota Bandung dan Surabaya sudah memilah sampah dengan baik.</button>
+      <button class="opt" onclick="pilih('i1',1)">B. Gerakan Sampah Nol semakin populer dan mengajak warga mengurangi produksi sampah.</button>
+      <button class="opt" onclick="pilih('i1',2)">C. Prinsip mendaur ulang adalah yang paling penting dalam gerakan lingkungan.</button>
+      <button class="opt" onclick="pilih('i1',3)">D. Masyarakat perkotaan masih kesulitan memilah sampah dari rumah tangga.</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-i1" onclick="cek('i1')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-i1" onclick="nyerah('i1')">Nyerah</button>
+    </div>
+    <div class="pb sec-info" id="pb-i1">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Kalimat pertama paragraf 1:
+"Gerakan Sampah Nol kini semakin populer..."
+→ Kalimat selanjutnya hanya menjelaskan cara/program.
+→ Ide pokok = kalimat yang merangkum isi paragraf = kalimat 1.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 2 -->
+  <div class="soal-card sec-info" id="card-i2">
+    <div class="soal-meta"><span class="soal-num">SOAL 02</span><span class="soal-ttag">Makna Istilah</span><span class="soal-stat" id="st-i2"></span></div>
+    <div class="soal-q">Istilah <em>"zero waste"</em> dalam teks tersebut paling tepat berarti …</div>
+    <div class="opts" id="opts-i2">
+      <button class="opt" onclick="pilih('i2',0)">A. Sampah yang tidak berbahaya</button>
+      <button class="opt" onclick="pilih('i2',1)">B. Gerakan mengurangi produksi sampah hingga seminimal mungkin</button>
+      <button class="opt" onclick="pilih('i2',2)">C. Program daur ulang plastik di pabrik</button>
+      <button class="opt" onclick="pilih('i2',3)">D. Larangan membuang sampah di tempat umum</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-i2" onclick="cek('i2')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-i2" onclick="nyerah('i2')">Nyerah</button>
+    </div>
+    <div class="pb sec-info" id="pb-i2">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Teks menyebutkan "zero waste" lalu langsung dijelaskan:
+"mengajak warga untuk mengurangi produksi sampah
+melalui tiga prinsip: mengurangi, menggunakan kembali, mendaur ulang"
+→ Zero waste = mengurangi sampah seminimal mungkin.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 3 -->
+  <div class="soal-card sec-info" id="card-i3">
+    <div class="soal-meta"><span class="soal-num">SOAL 03</span><span class="soal-ttag">Informasi Tersurat</span><span class="soal-stat" id="st-i3"></span></div>
+    <div class="soal-q">Berdasarkan teks, siapa yang mengeluhkan dampak kebijakan pembatasan plastik sekali pakai?</div>
+    <div class="opts" id="opts-i3">
+      <button class="opt" onclick="pilih('i3',0)">A. Komunitas pegiat lingkungan</button>
+      <button class="opt" onclick="pilih('i3',1)">B. Para ahli lingkungan</button>
+      <button class="opt" onclick="pilih('i3',2)">C. Pengusaha kecil</button>
+      <button class="opt" onclick="pilih('i3',3)">D. Pemerintah daerah</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-i3" onclick="cek('i3')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-i3" onclick="nyerah('i3')">Nyerah</button>
+    </div>
+    <div class="pb sec-info" id="pb-i3">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Cari di teks — tersurat di paragraf 3:
+"...meskipun pengusaha kecil mengeluhkan tambahan biaya
+yang harus mereka keluarkan untuk beralih ke kemasan alternatif."
+→ Jawaban langsung ada di teks = informasi tersurat.</div>
+      <div class="pb-ans">Jawaban benar: C</div>
+    </div>
+  </div>
+
+  <!-- Soal 4 -->
+  <div class="soal-card sec-info" id="card-i4">
+    <div class="soal-meta"><span class="soal-num">SOAL 04</span><span class="soal-ttag">Inferensial</span><span class="soal-stat" id="st-i4"></span></div>
+    <div class="soal-q">Apa yang dapat disimpulkan dari teks tersebut tentang keberhasilan Gerakan Sampah Nol?</div>
+    <div class="opts" id="opts-i4">
+      <button class="opt" onclick="pilih('i4',0)">A. Gerakan ini sudah berhasil diterapkan secara merata di seluruh Indonesia.</button>
+      <button class="opt" onclick="pilih('i4',1)">B. Keberhasilan gerakan ini membutuhkan kerja sama berbagai pihak dan perubahan perilaku jangka panjang.</button>
+      <button class="opt" onclick="pilih('i4',2)">C. Regulasi pemerintah sudah cukup untuk mengubah kebiasaan masyarakat.</button>
+      <button class="opt" onclick="pilih('i4',3)">D. Tantangan utama gerakan ini hanya ada di daerah terpencil saja.</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-i4" onclick="cek('i4')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-i4" onclick="nyerah('i4')">Nyerah</button>
+    </div>
+    <div class="pb sec-info" id="pb-i4">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Ini soal inferensial — jawaban tidak ditulis langsung.
+Kita simpulkan dari beberapa kalimat kunci:
+- "perubahan perilaku membutuhkan waktu dan kesabaran"
+- "tidak cukup hanya dengan regulasi semata"
+- "bergantung pada sinergi antara pemerintah, masyarakat, dan pelaku usaha"
+→ Kesimpulan: butuh kerja sama banyak pihak + waktu lama.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 5 -->
+  <div class="soal-card sec-info" id="card-i5">
+    <div class="soal-meta"><span class="soal-num">SOAL 05</span><span class="soal-ttag">Evaluasi</span><span class="soal-stat" id="st-i5"></span></div>
+    <div class="soal-q">Pernyataan manakah yang paling tepat menilai isi teks tersebut?</div>
+    <div class="opts" id="opts-i5">
+      <button class="opt" onclick="pilih('i5',0)">A. Teks hanya memihak kelompok pegiat lingkungan tanpa mempertimbangkan sisi ekonomi.</button>
+      <button class="opt" onclick="pilih('i5',1)">B. Teks menyajikan informasi secara berimbang dengan menampilkan berbagai sudut pandang.</button>
+      <button class="opt" onclick="pilih('i5',2)">C. Teks terlalu berpihak pada pemerintah dan mengabaikan pendapat masyarakat.</button>
+      <button class="opt" onclick="pilih('i5',3)">D. Teks hanya berfokus pada masalah tanpa memberikan solusi apapun.</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-i5" onclick="cek('i5')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-i5" onclick="nyerah('i5')">Nyerah</button>
+    </div>
+    <div class="pb sec-info" id="pb-i5">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Soal evaluasi = menilai kualitas/isi teks.
+Teks menampilkan:
+- Pendukung gerakan (komunitas lingkungan)
+- Penentang (pengusaha kecil)
+- Ahli lingkungan
+- Pemerintah
+→ Semua pihak diwakili = teks berimbang.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- WACANA 2: Teknologi & Kesehatan -->
+  <div class="wacana-block" style="margin-top:32px">
+    <div class="wacana-label" style="color:var(--info)">Bacaan untuk Soal 6 – 10</div>
+    <div class="wacana-judul">Layar dan Mata: Ancaman yang Sering Diabaikan</div>
+    <div class="wacana-teks">
+      Penggunaan perangkat digital seperti ponsel, tablet, dan laptop telah menjadi bagian tak terpisahkan dari kehidupan sehari-hari, termasuk bagi pelajar. Paparan layar dalam waktu lama dikhawatirkan dapat memengaruhi kesehatan mata. Dokter spesialis mata menyebut kondisi ini sebagai <em>digital eye strain</em> atau ketegangan mata digital.<br><br>
+      Gejala yang paling umum meliputi mata lelah, penglihatan kabur, dan sakit kepala setelah menatap layar dalam durasi panjang. Para ahli merekomendasikan aturan 20-20-20: setiap 20 menit menatap layar, alihkan pandangan ke objek sejauh 20 kaki selama 20 detik. Aturan sederhana ini terbukti membantu merelaksasi otot mata.<br><br>
+      Tidak hanya jarak pandang, pencahayaan ruangan juga berperan penting. Ruangan yang terlalu gelap atau terlalu terang saat menggunakan perangkat digital dapat memperburuk ketegangan mata. Mengatur kecerahan layar sesuai kondisi pencahayaan sekitar menjadi salah satu solusi yang mudah diterapkan. Meski begitu, para dokter mengingatkan bahwa konsultasi medis tetap diperlukan jika keluhan terus berlanjut.
+    </div>
+  </div>
+
+  <!-- Soal 6 -->
+  <div class="soal-card sec-info" id="card-i6">
+    <div class="soal-meta"><span class="soal-num">SOAL 06</span><span class="soal-ttag">Makna Istilah</span><span class="soal-stat" id="st-i6"></span></div>
+    <div class="soal-q">Dalam teks, istilah <em>"digital eye strain"</em> memiliki arti …</div>
+    <div class="opts" id="opts-i6">
+      <button class="opt" onclick="pilih('i6',0)">A. Gangguan penglihatan akibat usia tua</button>
+      <button class="opt" onclick="pilih('i6',1)">B. Ketegangan mata akibat paparan layar digital</button>
+      <button class="opt" onclick="pilih('i6',2)">C. Penyakit mata menular yang disebabkan virus</button>
+      <button class="opt" onclick="pilih('i6',3)">D. Kondisi mata yang memerlukan operasi segera</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-i6" onclick="cek('i6')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-i6" onclick="nyerah('i6')">Nyerah</button>
+    </div>
+    <div class="pb sec-info" id="pb-i6">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Teks langsung menjelaskan istilah tersebut:
+"Dokter...menyebut kondisi ini sebagai digital eye strain
+atau ketegangan mata digital."
+→ Terjemahan langsung ada di teks.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 7 -->
+  <div class="soal-card sec-info" id="card-i7">
+    <div class="soal-meta"><span class="soal-num">SOAL 07</span><span class="soal-ttag">Informasi Tersurat</span><span class="soal-stat" id="st-i7"></span></div>
+    <div class="soal-q">Berdasarkan teks, apa yang dimaksud dengan aturan 20-20-20?</div>
+    <div class="opts" id="opts-i7">
+      <button class="opt" onclick="pilih('i7',0)">A. Tidur 20 jam, makan 20 kali, minum 20 gelas per hari</button>
+      <button class="opt" onclick="pilih('i7',1)">B. Setiap 20 menit menatap layar, alihkan pandangan ke objek sejauh 20 kaki selama 20 detik</button>
+      <button class="opt" onclick="pilih('i7',2)">C. Gunakan layar maksimal 20 menit lalu istirahat 20 jam</button>
+      <button class="opt" onclick="pilih('i7',3)">D. Jarak pandang layar minimal 20 cm dengan kecerahan 20 persen</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-i7" onclick="cek('i7')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-i7" onclick="nyerah('i7')">Nyerah</button>
+    </div>
+    <div class="pb sec-info" id="pb-i7">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Tersurat di paragraf 2:
+"...setiap 20 menit menatap layar, alihkan pandangan
+ke objek sejauh 20 kaki selama 20 detik."
+→ Salin/parafrase langsung dari teks.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 8 -->
+  <div class="soal-card sec-info" id="card-i8">
+    <div class="soal-meta"><span class="soal-num">SOAL 08</span><span class="soal-ttag">Inferensial</span><span class="soal-stat" id="st-i8"></span></div>
+    <div class="soal-q">Dari isi teks, dapat disimpulkan bahwa penyebab ketegangan mata digital bersumber dari …</div>
+    <div class="opts" id="opts-i8">
+      <button class="opt" onclick="pilih('i8',0)">A. Hanya dari durasi penggunaan layar yang terlalu lama</button>
+      <button class="opt" onclick="pilih('i8',1)">B. Kualitas kamera ponsel yang terlalu tinggi</button>
+      <button class="opt" onclick="pilih('i8',2)">C. Kombinasi durasi panjang, jarak pandang, dan pencahayaan ruangan yang tidak tepat</button>
+      <button class="opt" onclick="pilih('i8',3)">D. Penggunaan ponsel di luar ruangan yang terlalu sering</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-i8" onclick="cek('i8')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-i8" onclick="nyerah('i8')">Nyerah</button>
+    </div>
+    <div class="pb sec-info" id="pb-i8">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Soal inferensial — gabungkan informasi dari beberapa paragraf:
+- Paragraf 1: "paparan layar dalam waktu lama"
+- Paragraf 2: aturan 20-20-20 soal jarak pandang
+- Paragraf 3: "pencahayaan ruangan juga berperan penting"
+→ Penyebabnya GABUNGAN: durasi + jarak + pencahayaan.</div>
+      <div class="pb-ans">Jawaban benar: C</div>
+    </div>
+  </div>
+
+  <!-- Soal 9 -->
+  <div class="soal-card sec-info" id="card-i9">
+    <div class="soal-meta"><span class="soal-num">SOAL 09</span><span class="soal-ttag">Inferensial</span><span class="soal-stat" id="st-i9"></span></div>
+    <div class="soal-q">Mengapa teks menyarankan konsultasi medis jika keluhan terus berlanjut?</div>
+    <div class="opts" id="opts-i9">
+      <button class="opt" onclick="pilih('i9',0)">A. Karena aturan 20-20-20 terbukti tidak efektif sama sekali</button>
+      <button class="opt" onclick="pilih('i9',1)">B. Karena solusi mandiri mungkin tidak cukup untuk kondisi yang lebih serius</button>
+      <button class="opt" onclick="pilih('i9',2)">C. Karena semua pengguna layar pasti butuh kacamata khusus</button>
+      <button class="opt" onclick="pilih('i9',3)">D. Karena pemerintah mewajibkan pemeriksaan mata tahunan</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-i9" onclick="cek('i9')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-i9" onclick="nyerah('i9')">Nyerah</button>
+    </div>
+    <div class="pb sec-info" id="pb-i9">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Kalimat akhir teks: "konsultasi medis tetap diperlukan
+jika keluhan terus berlanjut."
+Kata kunci: "jika keluhan terus berlanjut"
+→ Artinya solusi mandiri tidak selalu cukup.
+→ Keluhan yang terus berlanjut = kondisi lebih serius.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 10 -->
+  <div class="soal-card sec-info" id="card-i10">
+    <div class="soal-meta"><span class="soal-num">SOAL 10</span><span class="soal-ttag">Evaluasi</span><span class="soal-stat" id="st-i10"></span></div>
+    <div class="soal-q">Pernyataan berikut berdasarkan teks — tentukan <strong>Benar atau Salah</strong>:<br>
+    <em>"Mengatur kecerahan layar adalah satu-satunya cara mencegah ketegangan mata digital."</em></div>
+    <div class="opts" id="opts-i10">
+      <button class="opt" onclick="pilih('i10',0)">A. Benar — teks menyebutkan kecerahan layar sebagai solusi utama</button>
+      <button class="opt" onclick="pilih('i10',1)">B. Salah — teks menyebutkan beberapa cara, bukan hanya kecerahan layar</button>
+      <button class="opt" onclick="pilih('i10',2)">C. Benar — paragraf 3 secara khusus membahas pengaturan kecerahan</button>
+      <button class="opt" onclick="pilih('i10',3)">D. Salah — teks tidak menyebutkan kecerahan layar sama sekali</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-i10" onclick="cek('i10')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-i10" onclick="nyerah('i10')">Nyerah</button>
+    </div>
+    <div class="pb sec-info" id="pb-i10">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Teks menyebutkan BEBERAPA cara:
+1. Aturan 20-20-20 (jarak pandang)
+2. Pencahayaan ruangan
+3. Mengatur kecerahan layar
+→ Kecerahan bukan satu-satunya cara.
+→ Pernyataan tersebut SALAH.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- SKOR INFORMASI -->
+  <div class="skor-box sec-info" id="skor-info">
+    <div style="color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Skor Teks Informasi</div>
+    <div class="skor-big" id="stxt-info">0 / 10</div>
+    <div class="skor-bar-bg"><div class="skor-bar" id="bar-info" style="width:0%"></div></div>
+    <div class="skor-msg" id="smsg-info"></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════ TEKS FIKSI ═══════════════════ -->
+<section class="section sec-fiksi" id="teks-fiksi">
+  <div class="sec-head">
+    <div class="sec-ico">TF</div>
+    <div>
+      <div class="sec-title">Teks Fiksi</div>
+      <div class="sec-sub">Latihan membaca cerpen, kutipan novel, dan puisi</div>
+    </div>
+  </div>
+  <div class="sec-line"></div>
+
+  <!-- CONTOH -->
+  <div style="color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:12px;">Contoh Soal Teks Fiksi</div>
+  <div class="ex-wrap">
+    <span class="ex-tag" style="background:rgba(251,146,60,.12);color:var(--fiksi)">Teks Fiksi — Makna Kias</span>
+    <div class="ex-teks" style="border-color:var(--fiksi)">
+      "Kalimat ibunya membuat dadanya terasa lebih ringan."
+    </div>
+    <div class="ex-q">Ungkapan "dadanya terasa lebih ringan" mengandung makna …</div>
+    <div class="ex-steps" style="border-color:var(--fiksi)">Ungkapan kias = bukan makna harfiah dada/berat fisik.
+Konteks cerita: tokoh sedang bimbang dan galau.
+Setelah mendengar ibunya → "terasa lebih ringan"
+→ "ringan di dada" = lega, tenang, beban berkurang.</div>
+    <div class="ex-ans" style="color:var(--fiksi)">Jawaban: Tokoh merasa lebih tenang / lega setelah mendengar nasihat ibunya.</div>
+  </div>
+
+  <div class="lat-head" style="color:var(--fiksi)">— Latihan Teks Fiksi (10 Soal)</div>
+
+  <!-- WACANA 3: Cerpen -->
+  <div class="wacana-block">
+    <div class="wacana-label" style="color:var(--fiksi)">Bacaan untuk Soal 11 – 16 (Cerpen)</div>
+    <div class="wacana-judul">Hujan di Akhir Semester</div>
+    <div class="wacana-teks">
+      Rara menutup buku catatannya dengan kasar. Nilai ujian matematika yang baru saja dibagikan gurunya terasa seperti tamparan dingin di tengah musim hujan. Angka merah itu memandangnya sinis dari sudut halaman — tujuh puluh dua. Bukan angka yang memalukan, mungkin, tapi bagi Rara yang selalu menargetkan sembilan puluh, angka itu terasa seperti kekalahan.<br><br>
+      "Kenapa kamu kelihatan seperti orang kehilangan sesuatu?" tanya Dina, sahabatnya, sambil menyelipkan sebatang permen ke saku seragam Rara.<br><br>
+      Rara tersenyum tipis. "Aku sudah belajar seminggu penuh, Din."<br><br>
+      "Aku tahu. Dan justru karena itu hasilnya bukan gagal," ujar Dina pelan. "Tujuh puluh dua itu bukan akhir. Itu titik berangkat."<br><br>
+      Hujan mulai turun di luar jendela. Rara menatap rintik-rintiknya yang menabrak kaca, perlahan merasa dadanya tidak lagi seberat tadi. Kata-kata Dina menempel di dinding pikirannya seperti tempelan pengingat yang tidak bisa dilepas.
+    </div>
+  </div>
+
+  <!-- Soal 11 -->
+  <div class="soal-card sec-fiksi" id="card-f1">
+    <div class="soal-meta"><span class="soal-num">SOAL 11</span><span class="soal-ttag">Latar</span><span class="soal-stat" id="st-f1"></span></div>
+    <div class="soal-q">Latar waktu cerita tersebut adalah …</div>
+    <div class="opts" id="opts-f1">
+      <button class="opt" onclick="pilih('f1',0)">A. Pagi hari saat ujian berlangsung</button>
+      <button class="opt" onclick="pilih('f1',1)">B. Siang hari setelah nilai ujian dibagikan</button>
+      <button class="opt" onclick="pilih('f1',2)">C. Malam hari ketika Rara belajar</button>
+      <button class="opt" onclick="pilih('f1',3)">D. Sore hari saat ulang tahun Dina</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-f1" onclick="cek('f1')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-f1" onclick="nyerah('f1')">Nyerah</button>
+    </div>
+    <div class="pb sec-fiksi" id="pb-f1">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Cari petunjuk latar di teks:
+"Nilai ujian...yang baru saja dibagikan gurunya"
+→ Dibagikan = sedang di kelas, setelah ujian.
+Tidak disebutkan pagi/malam → konteks sekolah = siang hari.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 12 -->
+  <div class="soal-card sec-fiksi" id="card-f2">
+    <div class="soal-meta"><span class="soal-num">SOAL 12</span><span class="soal-ttag">Makna Kias</span><span class="soal-stat" id="st-f2"></span></div>
+    <div class="soal-q">Ungkapan <em>"dadanya tidak lagi seberat tadi"</em> pada bagian akhir cerita bermakna …</div>
+    <div class="opts" id="opts-f2">
+      <button class="opt" onclick="pilih('f2',0)">A. Rara merasa kesakitan di bagian dada setelah menangis</button>
+      <button class="opt" onclick="pilih('f2',1)">B. Rara merasa lebih tenang dan tidak lagi terlalu tertekan</button>
+      <button class="opt" onclick="pilih('f2',2)">C. Rara memutuskan untuk berhenti belajar matematika</button>
+      <button class="opt" onclick="pilih('f2',3)">D. Rara merasa lapar karena sudah waktunya makan siang</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-f2" onclick="cek('f2')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-f2" onclick="nyerah('f2')">Nyerah</button>
+    </div>
+    <div class="pb sec-fiksi" id="pb-f2">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Ungkapan kias "dada berat" = perasaan tertekan/sedih.
+Konteks: Rara kecewa dengan nilai, lalu mendengar
+kata-kata Dina yang menyemangatinya.
+→ "tidak lagi seberat tadi" = tidak lagi merasa tertekan = lega.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 13 -->
+  <div class="soal-card sec-fiksi" id="card-f3">
+    <div class="soal-meta"><span class="soal-num">SOAL 13</span><span class="soal-ttag">Watak Tokoh</span><span class="soal-stat" id="st-f3"></span></div>
+    <div class="soal-q">Watak tokoh Rara berdasarkan cerita tersebut adalah …</div>
+    <div class="opts" id="opts-f3">
+      <button class="opt" onclick="pilih('f3',0)">A. Pemalas dan tidak peduli dengan nilai</button>
+      <button class="opt" onclick="pilih('f3',1)">B. Ambisius dan perfeksionis, mudah kecewa ketika tidak mencapai target</button>
+      <button class="opt" onclick="pilih('f3',2)">C. Cuek dan tidak terpengaruh dengan pendapat orang lain</button>
+      <button class="opt" onclick="pilih('f3',3)">D. Pemberani dan selalu optimis dalam segala situasi</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-f3" onclick="cek('f3')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-f3" onclick="nyerah('f3')">Nyerah</button>
+    </div>
+    <div class="pb sec-fiksi" id="pb-f3">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Bukti watak dari tindakan/dialog tokoh:
+- "selalu menargetkan sembilan puluh" → ambisius
+- Nilai 72 = "terasa seperti kekalahan" → perfeksionis
+- "sudah belajar seminggu penuh" → kerja keras
+- Menutup buku "dengan kasar" → mudah kecewa
+→ Watak: ambisius + perfeksionis.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 14 -->
+  <div class="soal-card sec-fiksi" id="card-f4">
+    <div class="soal-meta"><span class="soal-num">SOAL 14</span><span class="soal-ttag">Inferensial</span><span class="soal-stat" id="st-f4"></span></div>
+    <div class="soal-q">Berdasarkan cerita, apa peran Dina bagi Rara?</div>
+    <div class="opts" id="opts-f4">
+      <button class="opt" onclick="pilih('f4',0)">A. Saingan yang membuat Rara semakin tertekan</button>
+      <button class="opt" onclick="pilih('f4',1)">B. Sahabat yang memberikan dukungan dan sudut pandang positif</button>
+      <button class="opt" onclick="pilih('f4',2)">C. Guru yang mengoreksi cara belajar Rara</button>
+      <button class="opt" onclick="pilih('f4',3)">D. Orang tua yang memarahi Rara karena nilainya</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-f4" onclick="cek('f4')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-f4" onclick="nyerah('f4')">Nyerah</button>
+    </div>
+    <div class="pb sec-fiksi" id="pb-f4">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Bukti peran Dina:
+- Menyelipkan permen = perhatian/peduli
+- "Tujuh puluh dua itu bukan akhir. Itu titik berangkat."
+  = memberikan perspektif positif
+- Kata-katanya membuat Rara merasa lebih tenang
+→ Peran: mendukung + memberikan pandangan positif.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 15 -->
+  <div class="soal-card sec-fiksi" id="card-f5">
+    <div class="soal-meta"><span class="soal-num">SOAL 15</span><span class="soal-ttag">Nilai Moral</span><span class="soal-stat" id="st-f5"></span></div>
+    <div class="soal-q">Nilai moral yang paling tepat untuk menggambarkan isi cerita tersebut adalah …</div>
+    <div class="opts" id="opts-f5">
+      <button class="opt" onclick="pilih('f5',0)">A. Nilai ujian yang tinggi adalah satu-satunya ukuran keberhasilan seseorang.</button>
+      <button class="opt" onclick="pilih('f5',1)">B. Kegagalan adalah akhir dari segalanya dan harus dihindari dengan segala cara.</button>
+      <button class="opt" onclick="pilih('f5',2)">C. Kekecewaan adalah hal wajar, namun dukungan sahabat membantu kita melihat sisi positif dari setiap situasi.</button>
+      <button class="opt" onclick="pilih('f5',3)">D. Belajar keras tidak ada gunanya jika tidak mendapat nilai sempurna.</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-f5" onclick="cek('f5')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-f5" onclick="nyerah('f5')">Nyerah</button>
+    </div>
+    <div class="pb sec-fiksi" id="pb-f5">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Nilai moral = pesan/pelajaran dari cerita.
+Pesan utama cerita:
+- Rara kecewa (hal wajar terjadi)
+- Dina mengingatkan "itu titik berangkat" (positif)
+- Rara merasa lebih baik setelah mendengar Dina (dukungan sahabat)
+→ Nilai moral: kekecewaan wajar, sahabat membantu kita bangkit.</div>
+      <div class="pb-ans">Jawaban benar: C</div>
+    </div>
+  </div>
+
+  <!-- WACANA 4: Puisi -->
+  <div class="wacana-block" style="margin-top:32px">
+    <div class="wacana-label" style="color:var(--fiksi)">Bacaan untuk Soal 16 – 20 (Puisi &amp; Kosakata)</div>
+    <div class="wacana-judul">Surat untuk Bumi</div>
+    <div class="wacana-teks" style="font-style:italic;line-height:2.2;text-align:center">
+      Kau bukan tempat yang ku warisi,<br>
+      melainkan yang kupinjam dari anak cucuku.<br>
+      Setiap daun yang jatuh adalah tanda titip,<br>
+      setiap sungai yang mengering adalah doa yang gagal.<br><br>
+      Aku masih di sini, memetik bukan menanam,<br>
+      mengambil bukan memberi.<br>
+      Dan kau, dengan sabar yang tak bertepi,<br>
+      masih menyediakan nafas untuk kami.
+    </div>
+  </div>
+
+  <!-- Soal 16 -->
+  <div class="soal-card sec-fiksi" id="card-f6">
+    <div class="soal-meta"><span class="soal-num">SOAL 16</span><span class="soal-ttag">Tema Puisi</span><span class="soal-stat" id="st-f6"></span></div>
+    <div class="soal-q">Tema utama puisi <em>"Surat untuk Bumi"</em> adalah …</div>
+    <div class="opts" id="opts-f6">
+      <button class="opt" onclick="pilih('f6',0)">A. Keindahan alam yang perlu diabadikan dalam foto</button>
+      <button class="opt" onclick="pilih('f6',1)">B. Tanggung jawab manusia menjaga bumi untuk generasi mendatang</button>
+      <button class="opt" onclick="pilih('f6',2)">C. Kerinduan penyair pada kampung halaman di pedesaan</button>
+      <button class="opt" onclick="pilih('f6',3)">D. Persahabatan antara manusia dan alam liar</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-f6" onclick="cek('f6')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-f6" onclick="nyerah('f6')">Nyerah</button>
+    </div>
+    <div class="pb sec-fiksi" id="pb-f6">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Tema = gagasan besar yang mengikat seluruh puisi.
+Baris kunci:
+- "Kau bukan tempat yang ku warisi, melainkan yang kupinjam dari anak cucuku"
+  → Bumi bukan milik kita, dipinjam dari generasi berikutnya
+- "memetik bukan menanam, mengambil bukan memberi"
+  → Manusia eksploitatif
+→ Tema: tanggung jawab manusia menjaga bumi.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 17 -->
+  <div class="soal-card sec-fiksi" id="card-f7">
+    <div class="soal-meta"><span class="soal-num">SOAL 17</span><span class="soal-ttag">Makna Baris Puisi</span><span class="soal-stat" id="st-f7"></span></div>
+    <div class="soal-q">Baris <em>"setiap sungai yang mengering adalah doa yang gagal"</em> bermakna …</div>
+    <div class="opts" id="opts-f7">
+      <button class="opt" onclick="pilih('f7',0)">A. Doa tidak pernah dikabulkan oleh Tuhan</button>
+      <button class="opt" onclick="pilih('f7',1)">B. Kerusakan alam adalah bukti bahwa harapan dan usaha manusia menjaga bumi telah gagal</button>
+      <button class="opt" onclick="pilih('f7',2)">C. Sungai kering disebabkan oleh cuaca panas yang tidak bisa dicegah</button>
+      <button class="opt" onclick="pilih('f7',3)">D. Agama mengajarkan kita untuk lebih sering berdoa saat alam rusak</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-f7" onclick="cek('f7')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-f7" onclick="nyerah('f7')">Nyerah</button>
+    </div>
+    <div class="pb sec-fiksi" id="pb-f7">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Penafsiran baris puisi:
+"sungai mengering" = kerusakan alam (faktual)
+"doa yang gagal" = harapan yang tidak terwujud (kias)
+Konteks puisi = kritik terhadap kerusakan lingkungan.
+→ "Doa yang gagal" = upaya/harapan menjaga alam yang tidak berhasil
+   karena manusia terus mengeksploitasi.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 18 -->
+  <div class="soal-card sec-fiksi" id="card-f8">
+    <div class="soal-meta"><span class="soal-num">SOAL 18</span><span class="soal-ttag">Majas / Gaya Bahasa</span><span class="soal-stat" id="st-f8"></span></div>
+    <div class="soal-q">Baris <em>"kau, dengan sabar yang tak bertepi, masih menyediakan nafas untuk kami"</em> menggunakan gaya bahasa …</div>
+    <div class="opts" id="opts-f8">
+      <button class="opt" onclick="pilih('f8',0)">A. Hiperbola — melebih-lebihkan kesabaran bumi</button>
+      <button class="opt" onclick="pilih('f8',1)">B. Personifikasi — bumi digambarkan memiliki sifat manusia (sabar)</button>
+      <button class="opt" onclick="pilih('f8',2)">C. Simile — membandingkan bumi dengan manusia penyabar menggunakan kata "seperti"</button>
+      <button class="opt" onclick="pilih('f8',3)">D. Aliterasi — pengulangan bunyi konsonan di awal kata</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-f8" onclick="cek('f8')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-f8" onclick="nyerah('f8')">Nyerah</button>
+    </div>
+    <div class="pb sec-fiksi" id="pb-f8">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Identifikasi gaya bahasa:
+"kau (bumi)... sabar... menyediakan nafas"
+→ Bumi diberi sifat manusia: sabar, menyediakan
+→ Ini PERSONIFIKASI = benda/alam diberi sifat manusia.
+
+Simile pakai "seperti/bagaikan" → tidak ada di sini.
+Hiperbola = melebih-lebihkan secara ekstrem → tidak tepat.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 19 -->
+  <div class="soal-card sec-fiksi" id="card-f9">
+    <div class="soal-meta"><span class="soal-num">SOAL 19</span><span class="soal-ttag">Kosakata Kontekstual</span><span class="soal-stat" id="st-f9"></span></div>
+    <div class="soal-q">Kata <em>"memetik"</em> dalam baris puisi "Aku masih di sini, memetik bukan menanam" bermakna …</div>
+    <div class="opts" id="opts-f9">
+      <button class="opt" onclick="pilih('f9',0)">A. Berkebun dan bercocok tanam dengan tekun</button>
+      <button class="opt" onclick="pilih('f9',1)">B. Mengambil hasil alam tanpa memberikan sesuatu kembali</button>
+      <button class="opt" onclick="pilih('f9',2)">C. Memetik bunga untuk menghias rumah</button>
+      <button class="opt" onclick="pilih('f9',3)">D. Memilih tanaman yang terbaik untuk ditanam</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-f9" onclick="cek('f9')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-f9" onclick="nyerah('f9')">Nyerah</button>
+    </div>
+    <div class="pb sec-fiksi" id="pb-f9">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Konteks baris: "memetik bukan menanam"
+→ Dikontraskan dengan "menanam" (memberi/berkontribusi)
+→ "memetik" = mengambil tanpa memberi kembali
+Konteks puisi keseluruhan = kritik eksploitasi alam.
+→ "memetik" = mengambil hasil alam secara sepihak.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- Soal 20 -->
+  <div class="soal-card sec-fiksi" id="card-f10">
+    <div class="soal-meta"><span class="soal-num">SOAL 20</span><span class="soal-ttag">Respons Emosional</span><span class="soal-stat" id="st-f10"></span></div>
+    <div class="soal-q">Respons emosional yang paling tepat setelah membaca puisi tersebut adalah …</div>
+    <div class="opts" id="opts-f10">
+      <button class="opt" onclick="pilih('f10',0)">A. Senang karena puisi menggambarkan alam yang subur dan lestari</button>
+      <button class="opt" onclick="pilih('f10',1)">B. Gelisah dan tergugah untuk ikut bertanggung jawab menjaga lingkungan</button>
+      <button class="opt" onclick="pilih('f10',2)">C. Takut karena puisi menceritakan bencana alam yang sangat dahsyat</button>
+      <button class="opt" onclick="pilih('f10',3)">D. Acuh tak acuh karena isi puisi tidak berkaitan dengan kehidupan nyata</button>
+    </div>
+    <div class="act-row">
+      <button class="btn-cek" id="cek-f10" onclick="cek('f10')" disabled>Cek Jawaban</button>
+      <button class="btn-nyerah" id="nyerah-f10" onclick="nyerah('f10')">Nyerah</button>
+    </div>
+    <div class="pb sec-fiksi" id="pb-f10">
+      <div class="pb-head">Penjelasan</div>
+      <div class="pb-steps">Soal respons emosional = bagaimana pembaca seharusnya merasakan.
+Nada puisi: serius, mengkritik, mengingatkan.
+Isi: manusia mengambil dari alam tanpa memberi kembali.
+Tujuan penyair: menggugah kesadaran pembaca.
+→ Respons yang tepat: tergugah/gelisah → ingin berubah.</div>
+      <div class="pb-ans">Jawaban benar: B</div>
+    </div>
+  </div>
+
+  <!-- SKOR FIKSI -->
+  <div class="skor-box sec-fiksi" id="skor-fiksi">
+    <div style="color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Skor Teks Fiksi</div>
+    <div class="skor-big" id="stxt-fiksi">0 / 10</div>
+    <div class="skor-bar-bg"><div class="skor-bar" id="bar-fiksi" style="width:0%"></div></div>
+    <div class="skor-msg" id="smsg-fiksi"></div>
+  </div>
+</section>
+
+<!-- TOTAL -->
+<section class="section">
+  <div class="total-box" id="skor-total">
+    <div style="color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Total Nilai Akhir</div>
+    <div class="total-big" id="ttxt">0 / 20</div>
+    <div style="background:rgba(0,0,0,.4);border-radius:99px;height:10px;margin:16px auto;max-width:360px;">
+      <div id="tbar" style="height:100%;border-radius:99px;width:0%;background:linear-gradient(90deg,#22d3ee,#a78bfa,#fb923c);transition:width 1s cubic-bezier(.4,0,.2,1)"></div>
+    </div>
+    <div id="tmsg" style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:4px"></div>
+    <div id="tpct" style="color:var(--muted);font-size:13px;margin-bottom:20px"></div>
+    <button class="reset-btn" onclick="resetSemua()">Ulangi Semua Latihan</button>
+  </div>
+</section>
+
+<script>
+const ANS = {
+  i1:1, i2:1, i3:2, i4:1, i5:1,
+  i6:1, i7:1, i8:2, i9:1, i10:1,
+  f1:1, f2:1, f3:1, f4:1, f5:2,
+  f6:1, f7:1, f8:1, f9:1, f10:1
+};
+
+const ST = {};
+Object.keys(ANS).forEach(k => { ST[k] = { chosen:null, done:false }; });
+
+function pilih(id, idx) {
+  if (ST[id].done) return;
+  ST[id].chosen = idx;
+  document.querySelectorAll(`#opts-${id} .opt`).forEach((b,i) => {
+    b.classList.toggle('sel', i===idx);
+  });
+  document.getElementById(`cek-${id}`).disabled = false;
+}
+
+function cek(id) {
+  if (ST[id].done || ST[id].chosen===null) return;
+  finalize(id, false);
+}
+
+function nyerah(id) {
+  if (ST[id].done) return;
+  ST[id].chosen = -1;
+  finalize(id, true);
+}
+
+function finalize(id, surrendered) {
+  ST[id].done = true;
+  const correct = ANS[id];
+  const chosen  = ST[id].chosen;
+  const isOk    = !surrendered && chosen === correct;
+
+  const card  = document.getElementById(`card-${id}`);
+  const btns  = document.querySelectorAll(`#opts-${id} .opt`);
+  const pb    = document.getElementById(`pb-${id}`);
+  const st    = document.getElementById(`st-${id}`);
+
+  btns.forEach((b,i) => {
+    b.disabled = true;
+    if (i === correct) b.classList.add('ok');
+    else if (i === chosen && !isOk) b.classList.add('bad');
+  });
+
+  pb.classList.add('show');
+  document.getElementById(`cek-${id}`).disabled   = true;
+  document.getElementById(`nyerah-${id}`).disabled = true;
+
+  if (surrendered)    { card.classList.add('gave-up'); st.textContent = '—'; }
+  else if (isOk)      { card.classList.add('correct');  st.textContent = '+'; }
+  else                { card.classList.add('wrong');    st.textContent = '×'; }
+
+  updateScore();
+}
+
+function updateScore() {
+  const infoKeys  = Object.keys(ANS).filter(k => k.startsWith('i'));
+  const fiksiKeys = Object.keys(ANS).filter(k => k.startsWith('f'));
+
+  [
+    { keys: infoKeys,  txt:'stxt-info',  bar:'bar-info',  msg:'smsg-info',  box:'skor-info' },
+    { keys: fiksiKeys, txt:'stxt-fiksi', bar:'bar-fiksi', msg:'smsg-fiksi', box:'skor-fiksi' }
+  ].forEach(sec => {
+    const done  = sec.keys.filter(k => ST[k].done).length;
+    const benar = sec.keys.filter(k => ST[k].done && ST[k].chosen === ANS[k]).length;
+    const total = sec.keys.length;
+    if (done === total) {
+      const pct = Math.round(benar/total*100);
+      document.getElementById(sec.box).style.display = 'block';
+      document.getElementById(sec.txt).textContent   = `${benar} / ${total}`;
+      document.getElementById(sec.bar).style.width   = pct + '%';
+      document.getElementById(sec.msg).textContent   = msg(pct);
+    }
+  });
+
+  const allKeys = Object.keys(ANS);
+  const allDone = allKeys.filter(k => ST[k].done).length;
+  if (allDone === allKeys.length) {
+    const benar = allKeys.filter(k => ST[k].chosen === ANS[k]).length;
+    const pct   = Math.round(benar/20*100);
+    const el    = document.getElementById('skor-total');
+    el.style.display = 'block';
+    document.getElementById('ttxt').textContent = `${benar} / 20`;
+    document.getElementById('tbar').style.width = pct + '%';
+    document.getElementById('tmsg').textContent = msgTotal(pct);
+    document.getElementById('tpct').textContent = `${pct}% benar dari 20 soal`;
+    el.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+}
+
+function msg(p) {
+  if (p===100) return 'Sempurna! Kamu benar-benar menguasai bagian ini.';
+  if (p>=80)  return 'Bagus! Hampir sempurna, ulangi yang salah.';
+  if (p>=60)  return 'Lumayan. Perkuat strategi membaca inferensial.';
+  return 'Pelajari lagi cara membaca ide pokok dan makna kias.';
+}
+
+function msgTotal(p) {
+  if (p>=90) return 'Luar Biasa — Siap TKA!';
+  if (p>=75) return 'Bagus Sekali — Tinggal Sedikit Lagi!';
+  if (p>=55) return 'Terus Berlatih — Kamu Bisa!';
+  return 'Jangan Menyerah — Mulai dari Teks Informasi dulu.';
+}
+
+function resetSemua() {
+  Object.keys(ANS).forEach(k => {
+    ST[k] = { chosen:null, done:false };
+    const card = document.getElementById(`card-${k}`);
+    if (card) card.classList.remove('correct','wrong','gave-up');
+    document.querySelectorAll(`#opts-${k} .opt`).forEach(b => {
+      b.disabled = false;
+      b.classList.remove('sel','ok','bad');
+    });
+    const pb = document.getElementById(`pb-${k}`);
+    if (pb) pb.classList.remove('show');
+    const st = document.getElementById(`st-${k}`);
+    if (st) st.textContent = '';
+    const cekB = document.getElementById(`cek-${k}`);
+    if (cekB) cekB.disabled = true;
+    const nyrB = document.getElementById(`nyerah-${k}`);
+    if (nyrB) nyrB.disabled = false;
+  });
+  ['skor-info','skor-fiksi','skor-total'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  ['bar-info','bar-fiksi','tbar'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.width = '0%';
+  });
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+</script>
+</body>
+</html>
